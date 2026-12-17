@@ -184,7 +184,7 @@ export async function createProgram(formData: FormData): Promise<void> {
   const endTime = formData.get('endTime') as string;
   const hostName = formData.get('hostName') as string;
 
-  if (!title || !hostName || !startTime || !endTime || !Number.isInteger(dayOfWeek) || dayOfWeek < -1 || dayOfWeek > 6) {
+  if (!title || !hostName || !startTime || !endTime || !Number.isInteger(dayOfWeek) || dayOfWeek < -1 || dayOfWeek > 7) {
     return;
   }
 
@@ -217,7 +217,7 @@ export async function updateProgram(id: string, formData: FormData): Promise<voi
   const endTime = getRequiredTextValue(formData, 'endTime');
   const dayOfWeek = Number.parseInt(getRequiredTextValue(formData, 'dayOfWeek'), 10);
 
-  if (!title || !hostName || !startTime || !endTime || !Number.isInteger(dayOfWeek) || dayOfWeek < -1 || dayOfWeek > 6) {
+  if (!title || !hostName || !startTime || !endTime || !Number.isInteger(dayOfWeek) || dayOfWeek < -1 || dayOfWeek > 7) {
     return;
   }
 

@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Clock, User } from "lucide-react";
 
 import { Program } from "@/lib/types";
+import { useRadioPlayer } from "@/components/player/RadioPlayerProvider";
 
 const fallbackPrograms: Program[] = [
     { id: '1', title: "Canta Viola", startTime: "05:00", endTime: "08:00", hostName: "Ivosmar Santana", dayOfWeek: 1, live: false },
@@ -24,11 +25,14 @@ const programBanners: Record<string, string> = {
 const daysMap = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 
 function getDayLabel(dayOfWeek: number): string {
-    return dayOfWeek === -1 ? 'Todos os dias' : daysMap[dayOfWeek];
+    if (dayOfWeek === -1) return 'Todos os dias';
+    if (dayOfWeek === 7) return 'Seg a Sex';
+    return daysMap[dayOfWeek];
 }
 
 export default function RadioProgramsSection({ programs }: { programs: Program[] }) {
     const displayedPrograms = programs.length > 0 ? programs : fallbackPrograms;
+    const { currentProgram } = useRadioPlayer();
 
     return (
         <section id="programacao" className="py-24 bg-background text-white relative overflow-hidden">
@@ -68,7 +72,7 @@ export default function RadioProgramsSection({ programs }: { programs: Program[]
                                 />
                             )}
 
-                            {prog.live && (
+                            {(prog.live || currentProgram?.id === prog.id) && (
                                 <div className="absolute z-10 top-6 right-6 flex items-center gap-2 bg-red-500/10 border border-red-500/30 px-3 py-1 rounded-full">
                                     <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse" />
                                     <span className="text-[10px] font-bold tracking-widest text-red-500 uppercase">NO AR</span>

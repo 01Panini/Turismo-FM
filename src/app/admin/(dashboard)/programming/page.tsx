@@ -8,7 +8,7 @@ const inputClassName =
 export default async function ProgrammingPage() {
   const programs: Program[] = await getPrograms();
   const daysMap = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
-  const getDayLabel = (dayOfWeek: number) => dayOfWeek === -1 ? 'Todos os dias' : daysMap[dayOfWeek];
+  const getDayLabel = (dayOfWeek: number) => dayOfWeek === -1 ? 'Todos os dias' : dayOfWeek === 7 ? 'Segunda a sexta' : daysMap[dayOfWeek];
 
   return (
     <div>
@@ -29,6 +29,7 @@ export default async function ProgrammingPage() {
             <label className="block text-sm font-semibold uppercase tracking-wide text-slate-700">Dia da Semana</label>
             <select name="dayOfWeek" className={inputClassName}>
               <option value={-1}>Todos os dias</option>
+              <option value={7}>Segunda a sexta</option>
               {daysMap.map((day, index) => <option key={day} value={index}>{day}</option>)}
             </select>
           </div>
@@ -87,6 +88,7 @@ export default async function ProgrammingPage() {
                     <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700">Dia da Semana</label>
                     <select name="dayOfWeek" defaultValue={program.dayOfWeek} className={inputClassName}>
                       <option value={-1}>Todos os dias</option>
+              <option value={7}>Segunda a sexta</option>
                       {daysMap.map((day, index) => <option key={day} value={index}>{day}</option>)}
                     </select>
                   </div>

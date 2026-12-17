@@ -86,12 +86,12 @@ export default function Header({ instagramUrl }: { instagramUrl?: string | null 
                     {/* Logo */}
                     <Link href="/" className="flex items-center gap-3" suppressHydrationWarning>
                         <Image
-                            src="/logo.png"
+                            src="/logo-header.png"
                             alt="Logo Turismo FM"
-                            width={160}
-                            height={48}
+                            width={400}
+                            height={301}
                             priority
-                            className="h-10 md:h-12 w-auto object-contain hover:scale-105 transition-transform duration-300 drop-shadow-lg"
+                            className="h-14 md:h-16 w-auto object-contain hover:scale-105 transition-transform duration-300 drop-shadow-lg"
                         />
                     </Link>
 

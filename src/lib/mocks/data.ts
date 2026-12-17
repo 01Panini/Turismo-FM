@@ -53,7 +53,7 @@ export const MOCK_PROGRAMS: Program[] = [
   {
     id: '1',
     title: 'Canta Viola',
-    dayOfWeek: 1, // Segunda (grade de segunda a sexta do site antigo)
+    dayOfWeek: 7, // Segunda a sexta (grade do site antigo)
     startTime: '05:00',
     endTime: '07:00',
     hostName: 'Ivosmar Santana'
@@ -61,7 +61,7 @@ export const MOCK_PROGRAMS: Program[] = [
   {
     id: '2',
     title: 'Turismo Hits',
-    dayOfWeek: 1, // Segunda (grade de segunda a sexta do site antigo)
+    dayOfWeek: 7, // Segunda a sexta (grade do site antigo)
     startTime: '07:00',
     endTime: '11:00',
     hostName: 'Wellington Vilela'
@@ -69,7 +69,7 @@ export const MOCK_PROGRAMS: Program[] = [
   {
     id: '3',
     title: 'A Tarde é Nossa!',
-    dayOfWeek: 1, // Segunda (grade de segunda a sexta do site antigo)
+    dayOfWeek: 7, // Segunda a sexta (grade do site antigo)
     startTime: '13:00',
     endTime: '16:00',
     hostName: 'Gisele Duarte'
@@ -77,7 +77,7 @@ export const MOCK_PROGRAMS: Program[] = [
   {
     id: '4',
     title: 'Território Sertanejo',
-    dayOfWeek: 1, // Segunda (grade de segunda a sexta do site antigo)
+    dayOfWeek: 7, // Segunda a sexta (grade do site antigo)
     startTime: '16:00',
     endTime: '19:00',
     hostName: 'Frank Cordão'
@@ -85,7 +85,7 @@ export const MOCK_PROGRAMS: Program[] = [
   {
     id: '5',
     title: 'A Voz do Brasil',
-    dayOfWeek: 1, // Segunda (grade de segunda a sexta do site antigo)
+    dayOfWeek: 7, // Segunda a sexta (grade do site antigo)
     startTime: '19:00',
     endTime: '20:00',
     hostName: 'Turismo FM'
@@ -93,7 +93,7 @@ export const MOCK_PROGRAMS: Program[] = [
   {
     id: '6',
     title: 'Love Songs',
-    dayOfWeek: 1, // Segunda (grade de segunda a sexta do site antigo)
+    dayOfWeek: 7, // Segunda a sexta (grade do site antigo)
     startTime: '22:00',
     endTime: '00:00',
     hostName: 'Turismo FM'

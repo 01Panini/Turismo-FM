@@ -67,6 +67,12 @@
     color: transparent;
   }
 
+  .text-outline-strong {
+    -webkit-text-stroke: 2px #FFB800;
+    color: transparent;
+    paint-order: stroke fill;
+  }
+
   .hero-grid {
     background-size: 50px 50px;
     background-image:

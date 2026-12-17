@@ -80,7 +80,7 @@ async function main() {
     {
       id: 'program-canta-viola',
       title: 'Canta Viola',
-      dayOfWeek: 1,
+      dayOfWeek: 7,
       startTime: '05:00',
       endTime: '07:00',
       hostName: 'Ivosmar Santana',
@@ -88,7 +88,7 @@ async function main() {
     {
       id: 'program-turismo-hits',
       title: 'Turismo Hits',
-      dayOfWeek: 1,
+      dayOfWeek: 7,
       startTime: '07:00',
       endTime: '11:00',
       hostName: 'Wellington Vilela',
@@ -96,7 +96,7 @@ async function main() {
     {
       id: 'program-a-tarde-e-nossa',
       title: 'A Tarde é Nossa!',
-      dayOfWeek: 1,
+      dayOfWeek: 7,
       startTime: '13:00',
       endTime: '16:00',
       hostName: 'Gisele Duarte',
@@ -104,7 +104,7 @@ async function main() {
     {
       id: 'program-territorio-sertanejo',
       title: 'Território Sertanejo',
-      dayOfWeek: 1,
+      dayOfWeek: 7,
       startTime: '16:00',
       endTime: '19:00',
       hostName: 'Frank Cordão',
@@ -112,7 +112,7 @@ async function main() {
     {
       id: 'program-a-voz-do-brasil',
       title: 'A Voz do Brasil',
-      dayOfWeek: 1,
+      dayOfWeek: 7,
       startTime: '19:00',
       endTime: '20:00',
       hostName: 'Turismo FM',
@@ -120,7 +120,7 @@ async function main() {
     {
       id: 'program-love-songs',
       title: 'Love Songs',
-      dayOfWeek: 1,
+      dayOfWeek: 7,
       startTime: '22:00',
       endTime: '00:00',
       hostName: 'Turismo FM',
