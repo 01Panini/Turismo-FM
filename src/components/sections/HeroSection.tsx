@@ -40,7 +40,7 @@ export default function HeroSection({ heroImageUrl, hosts = [] }: HeroSectionPro
     const yImg = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
 
     return (
-        <section ref={ref} className="relative md:min-h-[100dvh] pb-28 md:pb-32 w-full flex items-start md:items-center overflow-hidden bg-[#0B0C10]">
+        <section ref={ref} className="relative md:min-h-[100dvh] pb-6 md:pb-32 w-full flex items-start md:items-center overflow-hidden bg-[#0B0C10]">
             {/* Animated Background Layers */}
             <motion.div style={{ y: yBg }} className="hero-bg" />
             <motion.div style={{ y: yGrid }} className="absolute inset-0 hero-grid" />
