@@ -1,16 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="title desc">
   <title id="title">Placeholder de locutor</title>
-  <desc id="desc">Ilustracao de perfil para locutores da Turismo FM.</desc>
+  <desc id="desc">Microfone de estudio com a placa NO AR, usado enquanto a foto do locutor nao chega.</desc>
   <defs>
     <linearGradient id="hostBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#1B1D24" />
       <stop offset="100%" stop-color="#0B0C10" />
     </linearGradient>
+    <radialGradient id="hostGlow" cx="50%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#FFB800" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FFB800" stop-opacity="0" />
+    </radialGradient>
   </defs>
   <rect width="400" height="400" rx="48" fill="url(#hostBg)" />
-  <circle cx="200" cy="152" r="74" fill="#FFB800" fill-opacity="0.92" />
-  <path d="M94 336c18-62 62-98 106-98s88 36 106 98" fill="#FFB800" fill-opacity="0.22" stroke="#FFB800" stroke-width="16" stroke-linecap="round" />
-  <text x="200" y="368" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="3">
-    NO AR
-  </text>
+  <rect width="400" height="400" rx="48" fill="url(#hostGlow)" />
+  <!-- ondas sonoras -->
+  <g fill="none" stroke="#FFB800" stroke-linecap="round">
+    <path d="M118 104a96 96 0 0 0 0 132" stroke-width="8" stroke-opacity="0.35" />
+    <path d="M92 82a128 128 0 0 0 0 176" stroke-width="6" stroke-opacity="0.18" />
+    <path d="M282 104a96 96 0 0 1 0 132" stroke-width="8" stroke-opacity="0.35" />
+    <path d="M308 82a128 128 0 0 1 0 176" stroke-width="6" stroke-opacity="0.18" />
+  </g>
+  <!-- microfone -->
+  <rect x="160" y="70" width="80" height="128" rx="40" fill="#FFB800" />
+  <g stroke="#0B0C10" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round">
+    <line x1="176" y1="102" x2="224" y2="102" />
+    <line x1="172" y1="122" x2="228" y2="122" />
+    <line x1="172" y1="142" x2="228" y2="142" />
+    <line x1="176" y1="162" x2="224" y2="162" />
+  </g>
+  <path d="M138 170a62 62 0 0 0 124 0" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="10" stroke-linecap="round" />
+  <line x1="200" y1="232" x2="200" y2="268" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="10" stroke-linecap="round" />
+  <line x1="166" y1="272" x2="234" y2="272" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="10" stroke-linecap="round" />
+  <!-- placa no ar -->
+  <rect x="134" y="310" width="132" height="44" rx="22" fill="#E11D2E" />
+  <circle cx="160" cy="332" r="7" fill="#FFFFFF" />
+  <text x="212" y="341" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" letter-spacing="3">NO AR</text>
 </svg>
