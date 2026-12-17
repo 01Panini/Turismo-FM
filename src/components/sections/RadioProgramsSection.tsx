@@ -18,6 +18,8 @@ const fallbackPrograms: Program[] = [
 // Banners oficiais dos programas (vindos do site antigo da rádio)
 // h é a altura do banner para 1350 de largura; o card mostra o banner inteiro, sem cortar
 const programBanners: Record<string, { src: string; h: number }> = {
+    "Canta Viola": { src: "/images/programas/canta-viola.jpg", h: 450 },
+    "Turismo Hits": { src: "/images/programas/turismo-hits.jpg", h: 450 },
     "A Tarde é Nossa!": { src: "/images/programas/a-tarde-e-nossa.jpg", h: 350 },
     "Território Sertanejo": { src: "/images/programas/territorio-sertanejo.jpg", h: 350 },
     "A Voz do Brasil": { src: "/images/programas/a-voz-do-brasil.jpg", h: 450 },
