@@ -16,10 +16,12 @@ const fallbackPrograms: Program[] = [
 ];
 
 // Banners oficiais dos programas (vindos do site antigo da rádio)
-const programBanners: Record<string, string> = {
-    "A Tarde é Nossa!": "/images/programas/a-tarde-e-nossa.jpg",
-    "Território Sertanejo": "/images/programas/territorio-sertanejo.jpg",
-    "Love Songs": "/images/programas/love-songs.jpg",
+// h é a altura do banner para 1350 de largura; o card mostra o banner inteiro, sem cortar
+const programBanners: Record<string, { src: string; h: number }> = {
+    "A Tarde é Nossa!": { src: "/images/programas/a-tarde-e-nossa.jpg", h: 350 },
+    "Território Sertanejo": { src: "/images/programas/territorio-sertanejo.jpg", h: 350 },
+    "A Voz do Brasil": { src: "/images/programas/a-voz-do-brasil.jpg", h: 450 },
+    "Love Songs": { src: "/images/programas/love-songs.jpg", h: 350 },
 };
 
 const daysMap = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
@@ -62,13 +64,14 @@ export default function RadioProgramsSection({ programs }: { programs: Program[]
                         >
                             {programBanners[prog.title] && (
                                 <img
-                                    src={programBanners[prog.title]}
+                                    src={programBanners[prog.title].src}
                                     alt={`Banner do programa ${prog.title}`}
                                     loading="lazy"
                                     decoding="async"
                                     width={1350}
-                                    height={350}
-                                    className="-mx-8 -mt-8 mb-6 block w-[calc(100%+4rem)] max-w-none aspect-[1350/350] object-cover"
+                                    height={programBanners[prog.title].h}
+                                    style={{ aspectRatio: `1350 / ${programBanners[prog.title].h}` }}
+                                    className="-mx-8 -mt-8 mb-6 block w-[calc(100%+4rem)] max-w-none h-auto object-cover"
                                 />
                             )}
 
