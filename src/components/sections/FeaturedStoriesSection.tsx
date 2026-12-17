@@ -16,9 +16,9 @@ export default function FeaturedStoriesSection({ news, title = "Notícias que im
     if (news.length === 0) return null;
 
     return (
-        <section id="noticias" className="py-12 md:py-24 bg-background relative overflow-hidden">
+        <section id="noticias" className="pt-8 pb-12 md:py-24 bg-background relative overflow-hidden">
           <div className="container mx-auto px-6">
-            <div className="flex justify-between items-end mb-16">
+            <div className="flex justify-between items-end mb-8 md:mb-16">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
