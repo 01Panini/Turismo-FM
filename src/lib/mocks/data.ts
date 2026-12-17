@@ -10,29 +10,41 @@ export const MOCK_SETTINGS: Setting = {
 export const MOCK_SPONSORS: Sponsor[] = [
   {
     id: '1',
-    name: 'Prefeitura',
-    logo: '/images/placeholders/sponsor-placeholder.svg',
-    website: 'https://example.com'
+    name: 'Restaurante Gostinho da Roça',
+    logo: '/images/patrocinadores/gostinho-da-roca.jpg',
+    website: null
   },
   {
     id: '2',
-    name: 'Turismo SA',
+    name: 'Anuncie na Turismo FM',
     logo: '/images/placeholders/sponsor-placeholder.svg',
-    website: 'https://example.com'
+    website: null
   }
 ];
 
 export const MOCK_HOSTS: Host[] = [
   {
     id: '1',
-    name: 'João Radialista',
-    bio: 'A voz das manhãs da Turismo FM.',
-    avatar: '/images/placeholders/host-placeholder.svg'
+    name: 'Frank Cordão',
+    bio: 'Comandando o Território Sertanejo, o espaço perfeito para os seus finais de tarde serem acompanhados da boa música caipira.',
+    avatar: '/images/locutores/frank-cordao.jpg'
   },
   {
     id: '2',
-    name: 'Maria Clara',
-    bio: 'Trazendo as melhores notícias à tarde.',
+    name: 'Gisele Duarte',
+    bio: 'Apresentando o programa A Tarde é Nossa! com muita animação, interatividade e os melhores hits.',
+    avatar: '/images/locutores/gisele-duarte.jpg'
+  },
+  {
+    id: '3',
+    name: 'Wellington Vilela',
+    bio: 'No comando do Turismo Hits, conduzindo o melhor conteúdo e energia para todas as manhãs.',
+    avatar: '/images/locutores/wellington-vilela.jpg'
+  },
+  {
+    id: '4',
+    name: 'Ivosmar Santana',
+    bio: 'Trazendo as raízes do Brasil pra você logo bem cedinho, através do programa Canta Viola.',
     avatar: '/images/placeholders/host-placeholder.svg'
   }
 ];
@@ -40,19 +52,51 @@ export const MOCK_HOSTS: Host[] = [
 export const MOCK_PROGRAMS: Program[] = [
   {
     id: '1',
-    title: 'Manhã Turismo',
-    dayOfWeek: 1, // Monday
-    startTime: '08:00',
-    endTime: '12:00',
-    hostName: 'João Radialista'
+    title: 'Canta Viola',
+    dayOfWeek: 1, // Segunda (grade de segunda a sexta do site antigo)
+    startTime: '05:00',
+    endTime: '07:00',
+    hostName: 'Ivosmar Santana'
   },
   {
     id: '2',
-    title: 'Tarde Show',
-    dayOfWeek: 1, // Monday
+    title: 'Turismo Hits',
+    dayOfWeek: 1, // Segunda (grade de segunda a sexta do site antigo)
+    startTime: '07:00',
+    endTime: '11:00',
+    hostName: 'Wellington Vilela'
+  },
+  {
+    id: '3',
+    title: 'A Tarde é Nossa!',
+    dayOfWeek: 1, // Segunda (grade de segunda a sexta do site antigo)
     startTime: '13:00',
-    endTime: '17:00',
-    hostName: 'Maria Clara'
+    endTime: '16:00',
+    hostName: 'Gisele Duarte'
+  },
+  {
+    id: '4',
+    title: 'Território Sertanejo',
+    dayOfWeek: 1, // Segunda (grade de segunda a sexta do site antigo)
+    startTime: '16:00',
+    endTime: '19:00',
+    hostName: 'Frank Cordão'
+  },
+  {
+    id: '5',
+    title: 'A Voz do Brasil',
+    dayOfWeek: 1, // Segunda (grade de segunda a sexta do site antigo)
+    startTime: '19:00',
+    endTime: '20:00',
+    hostName: 'Turismo FM'
+  },
+  {
+    id: '6',
+    title: 'Love Songs',
+    dayOfWeek: 1, // Segunda (grade de segunda a sexta do site antigo)
+    startTime: '22:00',
+    endTime: '00:00',
+    hostName: 'Turismo FM'
   }
 ];
 

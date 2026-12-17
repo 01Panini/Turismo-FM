@@ -20,16 +20,16 @@ async function main() {
 
   const sponsors = [
     {
-      id: 'sponsor-prefeitura',
-      name: 'Prefeitura',
-      logo: '/images/placeholders/sponsor-placeholder.svg',
-      website: 'https://example.com',
+      id: 'sponsor-gostinho-da-roca',
+      name: 'Restaurante Gostinho da Roça',
+      logo: '/images/patrocinadores/gostinho-da-roca.jpg',
+      website: null,
     },
     {
-      id: 'sponsor-turismo-sa',
-      name: 'Turismo SA',
+      id: 'sponsor-anuncie',
+      name: 'Anuncie na Turismo FM',
       logo: '/images/placeholders/sponsor-placeholder.svg',
-      website: 'https://example.com',
+      website: null,
     },
   ];
 
@@ -43,15 +43,27 @@ async function main() {
 
   const hosts = [
     {
-      id: 'host-joao-radialista',
-      name: 'João Radialista',
-      bio: 'A voz das manhãs da Turismo FM.',
-      avatar: '/images/placeholders/host-placeholder.svg',
+      id: 'host-frank-cordao',
+      name: 'Frank Cordão',
+      bio: 'Comandando o Território Sertanejo, o espaço perfeito para os seus finais de tarde serem acompanhados da boa música caipira.',
+      avatar: '/images/locutores/frank-cordao.jpg',
     },
     {
-      id: 'host-maria-clara',
-      name: 'Maria Clara',
-      bio: 'Trazendo as melhores notícias à tarde.',
+      id: 'host-gisele-duarte',
+      name: 'Gisele Duarte',
+      bio: 'Apresentando o programa A Tarde é Nossa! com muita animação, interatividade e os melhores hits.',
+      avatar: '/images/locutores/gisele-duarte.jpg',
+    },
+    {
+      id: 'host-wellington-vilela',
+      name: 'Wellington Vilela',
+      bio: 'No comando do Turismo Hits, conduzindo o melhor conteúdo e energia para todas as manhãs.',
+      avatar: '/images/locutores/wellington-vilela.jpg',
+    },
+    {
+      id: 'host-ivosmar-santana',
+      name: 'Ivosmar Santana',
+      bio: 'Trazendo as raízes do Brasil pra você logo bem cedinho, através do programa Canta Viola.',
       avatar: '/images/placeholders/host-placeholder.svg',
     },
   ];
@@ -66,20 +78,52 @@ async function main() {
 
   const programs = [
     {
-      id: 'program-manha-turismo',
-      title: 'Manhã Turismo',
+      id: 'program-canta-viola',
+      title: 'Canta Viola',
       dayOfWeek: 1,
-      startTime: '08:00',
-      endTime: '12:00',
-      hostName: 'João Radialista',
+      startTime: '05:00',
+      endTime: '07:00',
+      hostName: 'Ivosmar Santana',
     },
     {
-      id: 'program-tarde-show',
-      title: 'Tarde Show',
+      id: 'program-turismo-hits',
+      title: 'Turismo Hits',
+      dayOfWeek: 1,
+      startTime: '07:00',
+      endTime: '11:00',
+      hostName: 'Wellington Vilela',
+    },
+    {
+      id: 'program-a-tarde-e-nossa',
+      title: 'A Tarde é Nossa!',
       dayOfWeek: 1,
       startTime: '13:00',
-      endTime: '17:00',
-      hostName: 'Maria Clara',
+      endTime: '16:00',
+      hostName: 'Gisele Duarte',
+    },
+    {
+      id: 'program-territorio-sertanejo',
+      title: 'Território Sertanejo',
+      dayOfWeek: 1,
+      startTime: '16:00',
+      endTime: '19:00',
+      hostName: 'Frank Cordão',
+    },
+    {
+      id: 'program-a-voz-do-brasil',
+      title: 'A Voz do Brasil',
+      dayOfWeek: 1,
+      startTime: '19:00',
+      endTime: '20:00',
+      hostName: 'Turismo FM',
+    },
+    {
+      id: 'program-love-songs',
+      title: 'Love Songs',
+      dayOfWeek: 1,
+      startTime: '22:00',
+      endTime: '00:00',
+      hostName: 'Turismo FM',
     },
   ];
 

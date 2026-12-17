@@ -14,6 +14,13 @@ const fallbackPrograms: Program[] = [
     { id: '6', title: "Love Songs", startTime: "22:00", endTime: "05:00", hostName: "Turismo FM", dayOfWeek: 1, live: false },
 ];
 
+// Banners oficiais dos programas (vindos do site antigo da rádio)
+const programBanners: Record<string, string> = {
+    "A Tarde é Nossa!": "/images/programas/a-tarde-e-nossa.jpg",
+    "Território Sertanejo": "/images/programas/territorio-sertanejo.jpg",
+    "Love Songs": "/images/programas/love-songs.jpg",
+};
+
 const daysMap = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 
 function getDayLabel(dayOfWeek: number): string {
@@ -49,8 +56,20 @@ export default function RadioProgramsSection({ programs }: { programs: Program[]
                             transition={{ duration: 0.5, delay: i * 0.1 }}
                             className="bg-surface border border-white/5 rounded-3xl p-8 relative overflow-hidden group hover:border-primary/50 transition-colors"
                         >
+                            {programBanners[prog.title] && (
+                                <img
+                                    src={programBanners[prog.title]}
+                                    alt={`Banner do programa ${prog.title}`}
+                                    loading="lazy"
+                                    decoding="async"
+                                    width={1350}
+                                    height={350}
+                                    className="-mx-8 -mt-8 mb-6 block w-[calc(100%+4rem)] max-w-none aspect-[1350/350] object-cover"
+                                />
+                            )}
+
                             {prog.live && (
-                                <div className="absolute top-6 right-6 flex items-center gap-2 bg-red-500/10 border border-red-500/30 px-3 py-1 rounded-full">
+                                <div className="absolute z-10 top-6 right-6 flex items-center gap-2 bg-red-500/10 border border-red-500/30 px-3 py-1 rounded-full">
                                     <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse" />
                                     <span className="text-[10px] font-bold tracking-widest text-red-500 uppercase">NO AR</span>
                                 </div>
