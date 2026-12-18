@@ -19,9 +19,10 @@ const BARS = Array.from({ length: BAR_COUNT }, (_, i) => ({
 
 const CSS = `
 @keyframes tfmRing {
-  0% { transform: scale(0.34); opacity: 0; }
-  12% { opacity: 0.75; }
-  100% { transform: scale(1); opacity: 0; }
+  0% { transform: scale(0.36); opacity: 0; }
+  8% { opacity: 0.95; }
+  55% { opacity: 0.4; }
+  100% { transform: scale(1.05); opacity: 0; }
 }
 .tfm-ring {
   animation-name: tfmRing;
@@ -61,12 +62,12 @@ export default function HeroRadioPulse({ active = false }: HeroRadioPulseProps) 
             {/* Brilho amarelo de fundo */}
             <div className="absolute w-[62%] aspect-square rounded-full bg-primary/10 blur-[120px] tfm-glow" />
 
-            <div className="relative w-[min(82%,640px)] aspect-square translate-x-[8%]">
+            <div className="relative w-[min(78%,600px)] aspect-square translate-x-[12%]">
                 {/* Ondas saindo do centro */}
                 {RINGS.map((i) => (
                     <span
                         key={i}
-                        className="tfm-ring absolute inset-0 rounded-full border-2 border-primary/70"
+                        className="tfm-ring absolute inset-0 rounded-full border-2 border-primary shadow-[0_0_28px_rgba(255,184,0,0.35),inset_0_0_28px_rgba(255,184,0,0.2)]"
                         style={{
                             animationDuration: `${ringSeconds}s`,
                             animationDelay: `${(-i * ringSeconds) / RINGS.length}s`,
