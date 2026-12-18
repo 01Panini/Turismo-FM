@@ -6,6 +6,7 @@ import { useRef } from "react";
 import { useRadioPlayer } from "@/components/player/RadioPlayerProvider";
 import ScrollingText from "@/components/ui/ScrollingText";
 import SoundBars from "@/components/ui/SoundBars";
+import HeroRadioPulse from "@/components/sections/HeroRadioPulse";
 import type { Host } from "@/lib/types";
 
 type HeroSectionProps = {
@@ -13,7 +14,7 @@ type HeroSectionProps = {
     hosts?: Host[];
 };
 
-export default function HeroSection({ heroImageUrl, hosts = [] }: HeroSectionProps) {
+export default function HeroSection({ hosts = [] }: HeroSectionProps) {
     const ref = useRef(null);
     const { isPlaying, isLoading, songTitle, coverUrl, currentProgram, togglePlay } = useRadioPlayer();
 
@@ -48,23 +49,16 @@ export default function HeroSection({ heroImageUrl, hosts = [] }: HeroSectionPro
             {/* Subtle Gradient Noise */}
             <div className="absolute inset-0 border-t border-white/5 bg-transparent pointer-events-none" style={{ backgroundImage: "url('data:image/svg+xml,%3Csvg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cfilter id=\"noiseFilter\"%3E%3CfeTurbulence type=\"fractalNoise\" baseFrequency=\"0.65\" numOctaves=\"3\" stitchTiles=\"stitch\"/%3E%3C/filter%3E%3Crect width=\"100%25\" height=\"100%25\" filter=\"url(%23noiseFilter)\"/%3E%3C/svg%3E')", opacity: 0.1, mixBlendMode: "overlay" }} />
 
-            {/* Right-side host/studio image (desktop only) */}
-            {heroImageUrl && (
-                <motion.div
-                    style={{ y: yImg }}
-                    className="absolute right-0 top-0 h-full w-1/2 hidden lg:block pointer-events-none select-none"
-                >
-                    <img
-                        src={heroImageUrl}
-                        alt=""
-                        aria-hidden
-                        className="w-full h-full object-cover object-center grayscale-[0.2]"
-                    />
-                    {/* Blend into the dark background on the left, top and bottom */}
-                    <div className="absolute inset-0 bg-gradient-to-r from-[#0B0C10] via-[#0B0C10]/55 to-transparent" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B0C10] via-transparent to-[#0B0C10]/60" />
-                </motion.div>
-            )}
+            {/* Lado direito (só no computador): animação de rádio com ondas saindo da torre da 90.3 */}
+            <motion.div
+                style={{ y: yImg }}
+                className="absolute right-0 top-0 h-full w-1/2 hidden lg:block pointer-events-none select-none"
+            >
+                <HeroRadioPulse active={isPlaying} />
+                {/* Funde com o fundo escuro à esquerda, em cima e embaixo */}
+                <div className="absolute inset-0 bg-gradient-to-r from-[#0B0C10] via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0C10] via-transparent to-[#0B0C10]/40" />
+            </motion.div>
 
             {/* Main Content */}
             <div className="relative z-10 container mx-auto px-6 h-full flex flex-col md:justify-center pt-32 md:pt-40">
