@@ -54,10 +54,13 @@ export default function HeroSection({ hosts = [] }: HeroSectionProps) {
                 style={{ y: yImg }}
                 className="absolute right-0 top-0 h-full w-1/2 hidden lg:block pointer-events-none select-none"
             >
-                <HeroRadioPulse active={isPlaying} />
-                {/* Funde com o fundo escuro à esquerda, em cima e embaixo */}
-                <div className="absolute inset-0 bg-gradient-to-r from-[#0B0C10] via-transparent to-transparent" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0C10] via-transparent to-[#0B0C10]/40" />
+                {/* Funde com o fundo da hero apagando as bordas da própria animação (máscara),
+                    sem pintar faixa escura por cima do fundo, para não aparecer divisão */}
+                <div className="h-full w-full [mask-image:linear-gradient(to_right,transparent,black_30%)]">
+                    <div className="h-full w-full [mask-image:linear-gradient(to_bottom,transparent,black_15%,black_75%,transparent)]">
+                        <HeroRadioPulse active={isPlaying} />
+                    </div>
+                </div>
             </motion.div>
 
             {/* Main Content */}
