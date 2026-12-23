@@ -48,6 +48,7 @@ export type Program = {
     startTime: PrismaProgram['startTime'];
     endTime: PrismaProgram['endTime'];
     hostName: PrismaProgram['hostName'];
+    image?: string | null;
     live?: boolean;
 };
 

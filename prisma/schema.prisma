@@ -32,6 +32,8 @@ model Program {
   startTime   String @map("start_time")  // HH:mm
   endTime     String @map("end_time")    // HH:mm
   hostName    String @map("host_name")
+  /// Banner do programa. Vazio = banner padrão pelo título.
+  image       String? @map("image_url")
 
   @@map("programs")
 }
@@ -64,6 +66,17 @@ model Sponsor {
   sortOrder Int     @default(0) @map("sort_order")
 
   @@map("sponsors")
+}
+
+/// Imagens enviadas pelo painel (arrastar e soltar), servidas em /api/imagens/[id].
+/// id = "patrocinador-<id>" ou "programa-<id>".
+model SiteImage {
+  id        String   @id
+  data      Bytes
+  mime      String
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
+
+  @@map("site_images")
 }
 
 model Setting {

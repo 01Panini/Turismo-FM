@@ -61,7 +61,8 @@ function transformProgram(p: PrismaProgram): Program {
     dayOfWeek: p.dayOfWeek,
     startTime: p.startTime,
     endTime: p.endTime,
-    hostName: p.hostName
+    hostName: p.hostName,
+    image: p.image ?? null,
   };
 }
 

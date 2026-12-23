@@ -72,9 +72,57 @@ function getSponsorExtras(formData: FormData) {
   };
 }
 
+const IMAGE_ROUTE = '/api/imagens/';
+const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
+
+/** Aceita endereço completo (https://...) ou caminho do próprio site (/images/...). */
+function cleanImageUrl(value: string | null): string | null {
+  if (!value) return null;
+  if (/^https?:\/\/\S+$/i.test(value)) return value;
+  if (/^\/(?!\/)\S*$/.test(value)) return value;
+  return null;
+}
+
+/** Confere pelos primeiros bytes que o arquivo é mesmo JPG, PNG ou WebP. */
+function sniffImageMime(bytes: Uint8Array): string | null {
+  if (bytes.length < 12) return null;
+  if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return 'image/jpeg';
+  if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) return 'image/png';
+  if (
+    bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+    bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50
+  ) return 'image/webp';
+  return null;
+}
+
+/** Guarda a imagem arrastada no painel e devolve o endereço dela, ou null se não veio imagem válida. */
+async function saveUploadedImage(imageId: string, formData: FormData): Promise<string | null> {
+  const file = formData.get('imageFile');
+  if (!file || typeof file === 'string' || file.size === 0 || file.size > MAX_IMAGE_BYTES) {
+    return null;
+  }
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const mime = sniffImageMime(bytes);
+  if (!mime) return null;
+
+  await prisma.siteImage.upsert({
+    where: { id: imageId },
+    create: { id: imageId, data: bytes, mime },
+    update: { data: bytes, mime },
+  });
+  return `${IMAGE_ROUTE}${imageId}?v=${Date.now()}`;
+}
+
+/** Apaga a imagem guardada quando o cadastro deixou de usá-la. */
+async function dropUnusedImage(imageId: string, currentUrl: string | null) {
+  if (!currentUrl || !currentUrl.startsWith(`${IMAGE_ROUTE}${imageId}`)) {
+    await prisma.siteImage.deleteMany({ where: { id: imageId } });
+  }
+}
+
 export async function createSponsor(formData: FormData): Promise<void> {
   const name = getRequiredTextValue(formData, 'name');
-  const logo = getOptionalTextValue(formData, 'logo');
+  const logo = cleanImageUrl(getOptionalTextValue(formData, 'logo'));
   const website = getOptionalTextValue(formData, 'website');
   const extra = getSponsorExtras(formData);
 
@@ -83,9 +131,13 @@ export async function createSponsor(formData: FormData): Promise<void> {
   }
 
   try {
-    await prisma.sponsor.create({
+    const created = await prisma.sponsor.create({
       data: { name, logo, website, ...extra },
     });
+    const uploaded = await saveUploadedImage(`patrocinador-${created.id}`, formData);
+    if (uploaded) {
+      await prisma.sponsor.update({ where: { id: created.id }, data: { logo: uploaded } });
+    }
   } catch (error) {
     console.warn("DB error on createSponsor - ignoring update", error);
   }
@@ -97,6 +149,7 @@ export async function createSponsor(formData: FormData): Promise<void> {
 export async function deleteSponsor(id: string): Promise<void> {
   try {
     await prisma.sponsor.delete({ where: { id }});
+    await prisma.siteImage.deleteMany({ where: { id: `patrocinador-${id}` } });
   } catch (error) {
     console.warn("DB error on deleteSponsor - ignoring update", error);
   }
@@ -107,7 +160,7 @@ export async function deleteSponsor(id: string): Promise<void> {
 
 export async function updateSponsor(id: string, formData: FormData): Promise<void> {
   const name = getRequiredTextValue(formData, 'name');
-  const logo = getOptionalTextValue(formData, 'logo');
+  const typedLogo = cleanImageUrl(getOptionalTextValue(formData, 'logo'));
   const website = getOptionalTextValue(formData, 'website');
   const extra = getSponsorExtras(formData);
 
@@ -116,10 +169,13 @@ export async function updateSponsor(id: string, formData: FormData): Promise<voi
   }
 
   try {
+    const uploaded = await saveUploadedImage(`patrocinador-${id}`, formData);
+    const logo = uploaded ?? typedLogo;
     await prisma.sponsor.update({
       where: { id },
       data: { name, logo, website, ...extra },
     });
+    await dropUnusedImage(`patrocinador-${id}`, logo);
   } catch (error) {
     console.warn('DB error on updateSponsor - ignoring update', error);
   }
@@ -211,10 +267,16 @@ export async function createProgram(formData: FormData): Promise<void> {
     return;
   }
 
+  const typedImage = cleanImageUrl(getOptionalTextValue(formData, 'image'));
+
   try {
-    await prisma.program.create({
-      data: { title, dayOfWeek, startTime, endTime, hostName },
+    const created = await prisma.program.create({
+      data: { title, dayOfWeek, startTime, endTime, hostName, image: typedImage },
     });
+    const uploaded = await saveUploadedImage(`programa-${created.id}`, formData);
+    if (uploaded) {
+      await prisma.program.update({ where: { id: created.id }, data: { image: uploaded } });
+    }
   } catch (error) {
     console.warn("DB error on createProgram - ignoring update", error);
   }
@@ -226,6 +288,7 @@ export async function createProgram(formData: FormData): Promise<void> {
 export async function deleteProgram(id: string): Promise<void> {
   try {
     await prisma.program.delete({ where: { id }});
+    await prisma.siteImage.deleteMany({ where: { id: `programa-${id}` } });
   } catch (error) {
     console.warn("DB error on deleteProgram - ignoring update", error);
   }
@@ -244,11 +307,16 @@ export async function updateProgram(id: string, formData: FormData): Promise<voi
     return;
   }
 
+  const typedImage = cleanImageUrl(getOptionalTextValue(formData, 'image'));
+
   try {
+    const uploaded = await saveUploadedImage(`programa-${id}`, formData);
+    const image = uploaded ?? typedImage;
     await prisma.program.update({
       where: { id },
-      data: { title, hostName, startTime, endTime, dayOfWeek },
+      data: { title, hostName, startTime, endTime, dayOfWeek, image },
     });
+    await dropUnusedImage(`programa-${id}`, image);
   } catch (error) {
     console.warn('DB error on updateProgram - ignoring update', error);
   }

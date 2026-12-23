@@ -1,6 +1,7 @@
 import { getSponsors } from '@/lib/services/data';
 import { createSponsor, deleteSponsor, updateSponsor } from '@/lib/actions/admin';
 import { Sponsor } from '@/lib/types';
+import ImageDropzone from '@/components/admin/ImageDropzone';
 
 const inputClassName =
   'mt-2 block w-full rounded-xl border border-gray-200 bg-slate-50 p-4 text-slate-900 shadow-inner transition-colors focus:border-primary focus:bg-white focus:ring-primary sm:text-sm';
@@ -20,10 +21,6 @@ export default async function SponsorsPage() {
             <input required type="text" name="name" className={inputClassName} />
           </div>
           <div>
-            <label className="block text-sm font-semibold uppercase tracking-wide text-slate-700">URL Logo (Imagem)</label>
-            <input type="url" name="logo" className={inputClassName} placeholder="https://..." />
-          </div>
-          <div>
             <label className="block text-sm font-semibold uppercase tracking-wide text-slate-700">Ramo</label>
             <input type="text" name="segment" className={inputClassName} placeholder="Restaurante" />
           </div>
@@ -38,6 +35,10 @@ export default async function SponsorsPage() {
           <div className="flex items-end gap-6 pb-2">
             <label className="flex items-center gap-2 text-sm font-semibold text-slate-700"><input type="checkbox" name="featured" /> Destaque (faixa larga)</label>
             <label className="flex items-center gap-2 text-sm font-semibold text-slate-700"><input type="checkbox" name="active" defaultChecked /> Aparece no site</label>
+          </div>
+          <div className="md:col-span-2">
+            <label className="block text-sm font-semibold uppercase tracking-wide text-slate-700">Imagem do patrocinador</label>
+            <ImageDropzone mode="sponsor" textName="logo" />
           </div>
           <div className="md:col-span-2">
             <label className="block text-sm font-semibold uppercase tracking-wide text-slate-700">Website (URL)</label>
@@ -85,10 +86,6 @@ export default async function SponsorsPage() {
                     <input required type="text" name="name" defaultValue={sponsor.name} className={inputClassName} />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700">URL Logo</label>
-                    <input type="url" name="logo" defaultValue={sponsor.logo || ''} className={inputClassName} placeholder="https://..." />
-                  </div>
-                  <div>
                     <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700">Ramo</label>
                     <input type="text" name="segment" defaultValue={sponsor.segment || ''} className={inputClassName} />
                   </div>
@@ -103,6 +100,10 @@ export default async function SponsorsPage() {
                   <div className="flex items-end gap-6 pb-2">
                     <label className="flex items-center gap-2 text-sm font-semibold text-slate-700"><input type="checkbox" name="featured" defaultChecked={Boolean(sponsor.featured)} /> Destaque</label>
                     <label className="flex items-center gap-2 text-sm font-semibold text-slate-700"><input type="checkbox" name="active" defaultChecked={sponsor.active !== false} /> Aparece no site</label>
+                  </div>
+                  <div className="md:col-span-2">
+                    <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700">Imagem do patrocinador</label>
+                    <ImageDropzone mode="sponsor" textName="logo" defaultValue={sponsor.logo} defaultFeatured={Boolean(sponsor.featured)} />
                   </div>
                   <div className="md:col-span-2">
                     <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700">Website</label>
