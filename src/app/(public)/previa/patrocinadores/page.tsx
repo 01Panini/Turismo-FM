@@ -53,7 +53,7 @@ export default function SponsorsPreviewPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {/* Patrocinador Master */}
+            {/* Patrocinador principal */}
             <article className="group relative overflow-hidden rounded-[2rem] border border-primary/40 bg-gradient-to-br from-primary/15 via-[#15161b] to-[#111216] p-6 shadow-[0_0_60px_rgba(255,184,0,0.12)] sm:col-span-2 md:p-8 lg:col-span-4">
               <div className="grid items-center gap-8 lg:grid-cols-[1.7fr_1fr]">
                 <div className="overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
@@ -65,12 +65,6 @@ export default function SponsorsPreviewPage() {
                 </div>
 
                 <div className="flex flex-col items-start">
-                  <div className="mb-5 flex flex-wrap items-center gap-3">
-                    <span className="rounded-full bg-primary px-4 py-1.5 text-[11px] font-black uppercase tracking-[0.2em] text-black">
-                      Patrocinador Master
-                    </span>
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/40">Cota ouro</span>
-                  </div>
                   <h3 className="text-3xl font-display font-semibold text-white md:text-4xl">Gostinho da Roça</h3>
                   <p className="mt-2 text-sm uppercase tracking-widest text-white/50">Restaurante · comida caseira</p>
                   <a
@@ -114,7 +108,7 @@ export default function SponsorsPreviewPage() {
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary">Sua marca aqui</span>
                 <h3 className="mt-2 text-2xl font-display font-semibold leading-tight text-white">Anuncie na 90.3</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/60">Cotas Master e Apoiador. Fale com o comercial.</p>
+                <p className="mt-2 text-sm leading-relaxed text-white/60">Coloque sua marca em destaque na 90.3. Fale com o comercial.</p>
               </div>
               <span className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-bold uppercase tracking-wider text-black">
                 <WhatsIcon className="h-3.5 w-3.5" />
