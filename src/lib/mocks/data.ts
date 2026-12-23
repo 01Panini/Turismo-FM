@@ -10,15 +10,14 @@ export const MOCK_SETTINGS: Setting = {
 export const MOCK_SPONSORS: Sponsor[] = [
   {
     id: '1',
-    name: 'Restaurante Gostinho da Roça',
+    name: 'Gostinho da Roça',
     logo: '/images/patrocinadores/gostinho-da-roca.jpg',
-    website: null
-  },
-  {
-    id: '2',
-    name: 'Anuncie na Turismo FM',
-    logo: '/images/placeholders/sponsor-placeholder.svg',
-    website: null
+    website: null,
+    segment: 'Restaurante · comida caseira',
+    whatsapp: '5564984576152',
+    featured: true,
+    active: true,
+    sortOrder: 1
   }
 ];
 

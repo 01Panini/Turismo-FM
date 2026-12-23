@@ -34,6 +34,11 @@ export type Sponsor = {
     name: PrismaSponsor['name'];
     logo: PrismaSponsor['logo'];
     website: PrismaSponsor['website'];
+    segment?: PrismaSponsor['segment'];
+    whatsapp?: PrismaSponsor['whatsapp'];
+    featured?: PrismaSponsor['featured'];
+    active?: PrismaSponsor['active'];
+    sortOrder?: PrismaSponsor['sortOrder'];
 };
 
 export type Program = {

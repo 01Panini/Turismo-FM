@@ -34,7 +34,12 @@ function transformSponsor(s: PrismaSponsor): Sponsor {
     id: s.id,
     name: s.name,
     logo: s.logo,
-    website: s.website
+    website: s.website,
+    segment: s.segment,
+    whatsapp: s.whatsapp,
+    featured: s.featured,
+    active: s.active,
+    sortOrder: s.sortOrder
   };
 }
 
@@ -93,10 +98,13 @@ export async function getSettings(): Promise<Setting> {
   return MOCK_SETTINGS as Setting;
 }
 
-export async function getSponsors(): Promise<Sponsor[]> {
+export async function getSponsors(includeInactive = false): Promise<Sponsor[]> {
   if (hasDatabase()) {
     try {
-      const dbSponsors = await prisma.sponsor.findMany();
+      const dbSponsors = await prisma.sponsor.findMany({
+        where: includeInactive ? undefined : { active: true },
+        orderBy: [{ featured: 'desc' }, { sortOrder: 'asc' }, { name: 'asc' }],
+      });
       return dbSponsors.map(transformSponsor);
     } catch {
       console.warn("DB Error on getSponsors, falling back to mock");

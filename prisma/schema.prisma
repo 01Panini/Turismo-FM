@@ -54,7 +54,15 @@ model Sponsor {
   name    String
   logo    String?
   website String?
-  
+  /// Ramo mostrado no card (ex.: "Restaurante").
+  segment   String?
+  /// WhatsApp só com números, com DDI e DDD (ex.: 5564999999999).
+  whatsapp  String?
+  /// Patrocinador principal: aparece em faixa larga.
+  featured  Boolean @default(false)
+  active    Boolean @default(true) @map("is_active")
+  sortOrder Int     @default(0) @map("sort_order")
+
   @@map("sponsors")
 }
 

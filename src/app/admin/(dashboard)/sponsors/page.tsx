@@ -6,7 +6,7 @@ const inputClassName =
   'mt-2 block w-full rounded-xl border border-gray-200 bg-slate-50 p-4 text-slate-900 shadow-inner transition-colors focus:border-primary focus:bg-white focus:ring-primary sm:text-sm';
 
 export default async function SponsorsPage() {
-  const sponsors: Sponsor[] = await getSponsors();
+  const sponsors: Sponsor[] = await getSponsors(true);
 
   return (
     <div>
@@ -22,6 +22,22 @@ export default async function SponsorsPage() {
           <div>
             <label className="block text-sm font-semibold uppercase tracking-wide text-slate-700">URL Logo (Imagem)</label>
             <input type="url" name="logo" className={inputClassName} placeholder="https://..." />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold uppercase tracking-wide text-slate-700">Ramo</label>
+            <input type="text" name="segment" className={inputClassName} placeholder="Restaurante" />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold uppercase tracking-wide text-slate-700">WhatsApp (com DDD)</label>
+            <input type="tel" name="whatsapp" className={inputClassName} placeholder="64 99999-9999" />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold uppercase tracking-wide text-slate-700">Ordem no site</label>
+            <input type="number" name="sortOrder" defaultValue={10} className={inputClassName} />
+          </div>
+          <div className="flex items-end gap-6 pb-2">
+            <label className="flex items-center gap-2 text-sm font-semibold text-slate-700"><input type="checkbox" name="featured" /> Destaque (faixa larga)</label>
+            <label className="flex items-center gap-2 text-sm font-semibold text-slate-700"><input type="checkbox" name="active" defaultChecked /> Aparece no site</label>
           </div>
           <div className="md:col-span-2">
             <label className="block text-sm font-semibold uppercase tracking-wide text-slate-700">Website (URL)</label>
@@ -45,7 +61,7 @@ export default async function SponsorsPage() {
                     <div className="flex h-12 w-32 shrink-0 items-center justify-center rounded-lg border border-gray-100 bg-gray-50 text-xs font-medium text-gray-400">Sem Logo</div>
                   )}
                   <div className="min-w-0">
-                    <p className="break-words text-lg font-display font-medium text-gray-900">{sponsor.name}</p>
+                    <p className="break-words text-lg font-display font-medium text-gray-900">{sponsor.name}{sponsor.featured ? ' · Destaque' : ''}{sponsor.active === false ? ' · Oculto' : ''}</p>
                     {sponsor.website && (
                       <a href={sponsor.website} target="_blank" rel="noreferrer" className="mt-1 block break-all text-sm font-medium text-blue-600 transition-colors hover:text-blue-800">{sponsor.website}</a>
                     )}
@@ -71,6 +87,22 @@ export default async function SponsorsPage() {
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700">URL Logo</label>
                     <input type="url" name="logo" defaultValue={sponsor.logo || ''} className={inputClassName} placeholder="https://..." />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700">Ramo</label>
+                    <input type="text" name="segment" defaultValue={sponsor.segment || ''} className={inputClassName} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700">WhatsApp (com DDD)</label>
+                    <input type="tel" name="whatsapp" defaultValue={sponsor.whatsapp || ''} className={inputClassName} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700">Ordem no site</label>
+                    <input type="number" name="sortOrder" defaultValue={sponsor.sortOrder ?? 0} className={inputClassName} />
+                  </div>
+                  <div className="flex items-end gap-6 pb-2">
+                    <label className="flex items-center gap-2 text-sm font-semibold text-slate-700"><input type="checkbox" name="featured" defaultChecked={Boolean(sponsor.featured)} /> Destaque</label>
+                    <label className="flex items-center gap-2 text-sm font-semibold text-slate-700"><input type="checkbox" name="active" defaultChecked={sponsor.active !== false} /> Aparece no site</label>
                   </div>
                   <div className="md:col-span-2">
                     <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700">Website</label>

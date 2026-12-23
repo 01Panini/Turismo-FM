@@ -53,17 +53,30 @@ export async function updateSettings(data: { streamUrl?: string, instagramUrl?: 
 // ----- Sponsor Actions -----
 export async function getSponsors(): Promise<Sponsor[]> {
   try {
-    const sponsors = await prisma.sponsor.findMany();
+    const sponsors = await prisma.sponsor.findMany({ orderBy: [{ featured: 'desc' }, { sortOrder: 'asc' }, { name: 'asc' }] });
     return sponsors as Sponsor[];
   } catch {
     return [];
   }
 }
 
+function getSponsorExtras(formData: FormData) {
+  const digits = String(formData.get('whatsapp') ?? '').replace(/\D/g, '');
+  const sortOrder = Number.parseInt(String(formData.get('sortOrder') ?? ''), 10);
+  return {
+    segment: getOptionalTextValue(formData, 'segment'),
+    whatsapp: digits.length >= 10 && digits.length <= 15 ? digits : null,
+    featured: formData.get('featured') === 'on',
+    active: formData.get('active') === 'on',
+    sortOrder: Number.isFinite(sortOrder) ? Math.max(-999, Math.min(999, sortOrder)) : 0,
+  };
+}
+
 export async function createSponsor(formData: FormData): Promise<void> {
   const name = getRequiredTextValue(formData, 'name');
   const logo = getOptionalTextValue(formData, 'logo');
   const website = getOptionalTextValue(formData, 'website');
+  const extra = getSponsorExtras(formData);
 
   if (!name) {
     return;
@@ -71,7 +84,7 @@ export async function createSponsor(formData: FormData): Promise<void> {
 
   try {
     await prisma.sponsor.create({
-      data: { name, logo, website },
+      data: { name, logo, website, ...extra },
     });
   } catch (error) {
     console.warn("DB error on createSponsor - ignoring update", error);
@@ -96,6 +109,7 @@ export async function updateSponsor(id: string, formData: FormData): Promise<voi
   const name = getRequiredTextValue(formData, 'name');
   const logo = getOptionalTextValue(formData, 'logo');
   const website = getOptionalTextValue(formData, 'website');
+  const extra = getSponsorExtras(formData);
 
   if (!name) {
     return;
@@ -104,7 +118,7 @@ export async function updateSponsor(id: string, formData: FormData): Promise<voi
   try {
     await prisma.sponsor.update({
       where: { id },
-      data: { name, logo, website },
+      data: { name, logo, website, ...extra },
     });
   } catch (error) {
     console.warn('DB error on updateSponsor - ignoring update', error);
