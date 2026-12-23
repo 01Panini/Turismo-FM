@@ -87,6 +87,17 @@ export default function Footer({ instagramUrl, contactEmail }: FooterProps) {
                     <p className="font-medium">
                         Goiatuba-GO, rádio, notícias e comunidade em um só lugar.
                     </p>
+                    <p>
+                        Desenvolvido por{" "}
+                        <a
+                            href="https://gpxlabs.com.br"
+                            target="_blank"
+                            rel="noopener"
+                            className="font-semibold text-white/80 underline-offset-4 transition-colors hover:text-primary hover:underline"
+                        >
+                            GPX Labs
+                        </a>
+                    </p>
                 </div>
 
                 {/* Large Background Typography */}
