@@ -1,4 +1,5 @@
 import prisma from '@/lib/db';
+import { blockedNewsWhere } from '@/lib/rss/filters';
 import { 
   News as PrismaNews,
   Host as PrismaHost,
@@ -135,7 +136,7 @@ export async function getNewsByCategory(category: string, limit: number = 10): P
   if (hasDatabase()) {
     try {
       const dbNews = await prisma.news.findMany({
-        where: { category },
+        where: { category, NOT: blockedNewsWhere },
         orderBy: { publishedAt: 'desc' },
         take: limit
       });
@@ -152,6 +153,7 @@ export async function getLatestNews(limit: number = 10): Promise<NewsItem[]> {
   if (hasDatabase()) {
     try {
       const dbNews = await prisma.news.findMany({
+        where: { NOT: blockedNewsWhere },
         orderBy: { publishedAt: 'desc' },
         take: limit
       });

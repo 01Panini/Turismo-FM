@@ -1,5 +1,6 @@
 import prisma from '@/lib/db';
 import { fetchFeed } from '@/lib/rss/parser';
+import { isBlockedNewsTitle } from '@/lib/rss/filters';
 
 export interface SyncResult {
   success: boolean;
@@ -46,6 +47,7 @@ export const rssService = {
           console.log(`[RSS-SERVICE] Fetched ${items.length} items from ${source.name}`);
           
           for (const item of items) {
+            if (isBlockedNewsTitle(item.title)) continue;
             // Upsert to avoid duplicates based on deterministic slug
             await prisma.news.upsert({
               where: { slug: item.slug },
