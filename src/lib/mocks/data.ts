@@ -44,7 +44,7 @@ export const MOCK_HOSTS: Host[] = [
   {
     id: '5',
     name: 'Lair Mendonça',
-    bio: null,
+    bio: 'À frente da Turismo FM, cuidando para que a rádio siga perto de quem ouve, todos os dias.',
     avatar: '/images/equipe/lair-mendonca.jpg',
     role: 'Diretor Geral',
     sortOrder: 1
@@ -52,7 +52,7 @@ export const MOCK_HOSTS: Host[] = [
   {
     id: '6',
     name: 'Dony Ribeiro',
-    bio: null,
+    bio: 'Responsável pela identidade artística da programação, para cada hora no ar ter a cara da Turismo FM.',
     avatar: '/images/equipe/dony-ribeiro.jpg',
     role: 'Diretor Artístico',
     sortOrder: 2

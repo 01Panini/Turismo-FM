@@ -211,6 +211,19 @@
   will-change: transform;
 }
 
+/* Carrossel da equipe: rola devagar da direita para a esquerda e pausa
+   quando o mouse ou o dedo está em cima. */
+.team-marquee-track {
+  animation: marquee var(--marquee-duration, 45s) linear infinite;
+  will-change: transform;
+}
+
+.team-marquee:hover .team-marquee-track,
+.team-marquee:focus-within .team-marquee-track,
+.team-marquee:active .team-marquee-track {
+  animation-play-state: paused;
+}
+
 /* Respeita a preferência de redução de movimento do sistema */
 @media (prefers-reduced-motion: reduce) {
 
@@ -239,6 +252,15 @@
     animation-duration: var(--viz-duration, 1s) !important;
     animation-timing-function: ease-in-out !important;
     animation-iteration-count: infinite !important;
+  }
+
+  .team-marquee {
+    overflow-x: auto;
+  }
+
+  .team-marquee-track {
+    animation: none !important;
+    transform: none !important;
   }
 
   .animate-marquee {
