@@ -3,12 +3,15 @@ import type { Prisma } from '@prisma/client';
 /**
  * Notícias de feed que não entram no site:
  * - compilados de vídeo dos telejornais ("VÍDEOS: Jornal Anhanguera 2ª Edição de terça-feira...");
- * - previsões do tempo automáticas, uma por cidade ("Previsão do tempo hoje para ...");
+ * - previsões do tempo automáticas de outras cidades (só a de Goiatuba fica);
  * - edições-resumo dos telejornais, que são só o nome do programa e a data
  *   ("Bom dia Goiás, 23 de dezembro de 2026").
  * Notícia comum que só cita um vídeo ("Vídeo mostra...") continua entrando.
  */
-const BLOCKED_TITLE_PREFIXES = ['VÍDEOS:', 'VIDEOS:', 'VÍDEO:', 'VIDEO:', 'Previsão do tempo hoje para'];
+const BLOCKED_TITLE_PREFIXES = ['VÍDEOS:', 'VIDEOS:', 'VÍDEO:', 'VIDEO:'];
+/** Previsões do tempo automáticas: só fica a de Goiatuba (pedido da rádio). */
+const WEATHER_PREFIX = 'Previsão do tempo';
+const WEATHER_KEEP_CITY = 'Goiatuba';
 const BLOCKED_TITLE_TERMS = ['Jornal Anhanguera'];
 /** Programas de TV cujas edições-resumo trazem o nome do programa no começo do título. */
 const NEWSCAST_NAMES = [
@@ -40,6 +43,7 @@ export function isBlockedNewsTitle(title: string): boolean {
     BLOCKED_TITLE_PREFIXES.some((p) => t.startsWith(p.toLowerCase())) ||
     BLOCKED_TITLE_TERMS.some((term) => t.includes(term.toLowerCase())) ||
     raw.includes('\uFFFD') ||
+    (t.startsWith(WEATHER_PREFIX.toLowerCase()) && !t.includes(WEATHER_KEEP_CITY.toLowerCase())) ||
     DATE_ONLY_TITLE.test(raw) ||
     NEWSCAST_NAMES.some((n) => t.startsWith(n.toLowerCase()) && MONTHS.some((m) => t.includes(` de ${m}`)))
   );
@@ -50,6 +54,12 @@ export const blockedNewsWhere: Prisma.NewsWhereInput = {
   OR: [
     // título com acento quebrado (lido no charset errado)
     { title: { contains: '\uFFFD' } },
+    {
+      AND: [
+        { title: { startsWith: WEATHER_PREFIX, mode: 'insensitive' as const } },
+        { NOT: { title: { contains: WEATHER_KEEP_CITY, mode: 'insensitive' as const } } },
+      ],
+    },
     ...BLOCKED_TITLE_PREFIXES.map((p) => ({ title: { startsWith: p, mode: 'insensitive' as const } })),
     ...BLOCKED_TITLE_TERMS.map((term) => ({ title: { contains: term, mode: 'insensitive' as const } })),
     ...NEWSCAST_NAMES.map((n) => ({
