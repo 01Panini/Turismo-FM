@@ -17,13 +17,19 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const article = await getNewsBySlug(params.slug);
   if (!article) return { title: 'Notícia não encontrada' };
 
+  const images = [article.image || '/og-image.png'];
+
   return {
-    title: `${article.title} | TurismoFM`,
+    title: article.title,
     description: article.description,
+    alternates: { canonical: `/noticias/${params.slug}` },
     openGraph: {
       title: article.title,
       description: article.description,
-      images: article.image ? [article.image] : [],
+      url: `/noticias/${params.slug}`,
+      siteName: 'Turismo FM 90.3',
+      locale: 'pt_BR',
+      images,
       type: 'article',
       publishedTime: new Date(article.publishedAt).toISOString(),
     },
@@ -31,7 +37,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       card: 'summary_large_image',
       title: article.title,
       description: article.description,
-      images: article.image ? [article.image] : [],
+      images,
     }
   };
 }

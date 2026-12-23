@@ -23,7 +23,7 @@ const mono = localFont({
   weight: "100 900",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://turismofm.com.br";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.turismofm.com.br";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -32,26 +32,33 @@ export const metadata: Metadata = {
     template: "%s | Turismo FM 90.3",
   },
   description:
-    "Plataforma digital da Turismo FM 90.3 de Goiatuba-GO. Notícias locais, programas ao vivo, música e comunidade.",
+    "Turismo FM 90.3, de Goiatuba-GO. Todo mundo ouve, todo mundo gosta: notícias da região, programação ao vivo e a melhor música, 24 horas por dia.",
   applicationName: "Turismo FM 90.3",
   keywords: ["Turismo FM", "rádio Goiatuba", "90.3", "rádio ao vivo", "notícias Goiatuba"],
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: "pt_BR",
     url: siteUrl,
     siteName: "Turismo FM 90.3",
-    title: "Turismo FM 90.3 | A Sua Rádio",
+    title: "Turismo FM 90.3 | Todo mundo ouve, todo mundo gosta.",
     description:
-      "Notícias locais, programas ao vivo, música e comunidade. A Voz Que Move a Cidade.",
+      "A voz que move Goiatuba. Notícias da região, programação ao vivo e a melhor música, 24 horas por dia.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "Turismo FM 90.3: todo mundo ouve, todo mundo gosta.",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Turismo FM 90.3 | A Sua Rádio",
+    title: "Turismo FM 90.3 | Todo mundo ouve, todo mundo gosta.",
     description:
-      "Notícias locais, programas ao vivo, música e comunidade. A Voz Que Move a Cidade.",
+      "A voz que move Goiatuba. Notícias da região, programação ao vivo e a melhor música, 24 horas por dia.",
+    images: ["/og-image.png"],
   },
 };
 

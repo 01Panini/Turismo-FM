@@ -3,7 +3,7 @@ import { getLatestNews } from '@/lib/services/data'
 import { NewsItem } from '@/lib/types'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://turismofm.com.br'
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.turismofm.com.br'
 
   // Fetch the latest 500 news articles for the sitemap
   const latestNews = await getLatestNews(500)
