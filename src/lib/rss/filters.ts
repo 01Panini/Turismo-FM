@@ -3,11 +3,12 @@ import type { Prisma } from '@prisma/client';
 /**
  * Notícias de feed que não entram no site:
  * - compilados de vídeo dos telejornais ("VÍDEOS: Jornal Anhanguera 2ª Edição de terça-feira...");
+ * - previsões do tempo automáticas, uma por cidade ("Previsão do tempo hoje para ...");
  * - edições-resumo dos telejornais, que são só o nome do programa e a data
  *   ("Bom dia Goiás, 23 de dezembro de 2026").
  * Notícia comum que só cita um vídeo ("Vídeo mostra...") continua entrando.
  */
-const BLOCKED_TITLE_PREFIXES = ['VÍDEOS:', 'VIDEOS:', 'VÍDEO:', 'VIDEO:'];
+const BLOCKED_TITLE_PREFIXES = ['VÍDEOS:', 'VIDEOS:', 'VÍDEO:', 'VIDEO:', 'Previsão do tempo hoje para'];
 const BLOCKED_TITLE_TERMS = ['Jornal Anhanguera'];
 /** Programas de TV cujas edições-resumo trazem o nome do programa no começo do título. */
 const NEWSCAST_NAMES = [

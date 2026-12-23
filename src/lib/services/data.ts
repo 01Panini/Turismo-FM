@@ -198,6 +198,15 @@ export async function getNewsForTab(tab: NewsTab, total: number = 48, perSource:
       perSourceCount.set(n.source, c + 1);
       return true;
     });
+    // Numa aba com poucas fontes, completa com as demais mais recentes.
+    if (picked.length < total) {
+      const pickedIds = new Set(picked.map((n) => n.id));
+      for (const n of recent) {
+        if (picked.length >= total) break;
+        if (!pickedIds.has(n.id)) picked.push(n);
+      }
+      picked.sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime());
+    }
     return picked.slice(0, total).map(transformNews);
   } catch {
     console.warn(`DB Error on getNewsForTab(${tab}), falling back to mock`);
