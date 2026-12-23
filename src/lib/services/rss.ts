@@ -1,6 +1,10 @@
 import prisma from '@/lib/db';
 import { fetchFeed } from '@/lib/rss/parser';
 import { isBlockedNewsTitle } from '@/lib/rss/filters';
+import { classifyNews } from '@/lib/rss/classify';
+import { fetchOgImage, mapLimit } from '@/lib/rss/og-image';
+
+const PLACEHOLDER_IMAGE = '/images/news-placeholder.svg';
 
 /** Quantas notícias mais recentes de cada fonte entram por rodada. */
 const MAX_ITEMS_PER_FEED = 30;
@@ -54,8 +58,34 @@ export const rssService = {
             .filter((item) => !isBlockedNewsTitle(item.title))
             .slice(0, MAX_ITEMS_PER_FEED);
           if (fresh.length === 0) return 0;
+
+          // O que já está no banco (para não buscar foto de novo à toa).
+          const existing = await prisma.news.findMany({
+            where: { slug: { in: fresh.map((i) => i.slug) } },
+            select: { slug: true, image: true },
+          });
+          const existingBySlug = new Map(existing.map((e) => [e.slug, e.image]));
+
+          // Sem foto no feed: tenta a imagem de capa da página da matéria.
+          await mapLimit(fresh, 6, async (item) => {
+            const stored = existingBySlug.get(item.slug);
+            const needsImage = item.image === PLACEHOLDER_IMAGE && (stored === undefined || stored === PLACEHOLDER_IMAGE);
+            if (!needsImage) return;
+            const og = await fetchOgImage(item.url);
+            if (!og) return;
+            item.image = og;
+            if (stored === PLACEHOLDER_IMAGE) {
+              await prisma.news.update({ where: { slug: item.slug }, data: { image: og } });
+            }
+          });
+
+          const toCreate = fresh.filter((item) => !existingBySlug.has(item.slug));
+          if (toCreate.length === 0) return 0;
           const { count } = await prisma.news.createMany({
-            data: fresh.map((item) => ({ ...item, category: source.category })),
+            data: toCreate.map((item) => ({
+              ...item,
+              category: classifyNews(item, source.category, source.name),
+            })),
             skipDuplicates: true,
           });
           console.log(`[RSS-SERVICE] ${source.name}: ${items.length} lidas, ${count} novas`);

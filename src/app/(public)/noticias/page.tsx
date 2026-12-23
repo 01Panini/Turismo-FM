@@ -1,12 +1,20 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { getLatestNews } from '@/lib/services/data';
+import { getNewsForTab, NewsTab } from '@/lib/services/data';
 import { NewsItem } from '@/lib/types';
 
 export const revalidate = 60; // 60 seconds ISR revalidation
 
-export default async function NoticiasPage() {
-  const news = await getLatestNews(40) as NewsItem[];
+const TABS: { id: NewsTab; label: string }[] = [
+  { id: 'todas', label: 'Todas' },
+  { id: 'goias', label: 'Goiás' },
+  { id: 'brasil', label: 'Brasil' },
+  { id: 'mundo', label: 'Mundo' },
+];
+
+export default async function NoticiasPage({ searchParams }: { searchParams?: { aba?: string } }) {
+  const tab: NewsTab = TABS.some((t) => t.id === searchParams?.aba) ? (searchParams!.aba as NewsTab) : 'todas';
+  const news = await getNewsForTab(tab) as NewsItem[];
 
   return (
     <div className="min-h-screen bg-background text-foreground pt-28 md:pt-36 pb-20">
@@ -20,6 +28,23 @@ export default async function NoticiasPage() {
             Acompanhe o que é destaque na região, no Brasil e no mundo.
           </p>
         </div>
+
+        <nav aria-label="Abas de notícias" className="flex flex-wrap justify-center gap-2 mb-10">
+          {TABS.map((t) => (
+            <Link
+              key={t.id}
+              href={t.id === 'todas' ? '/noticias' : `/noticias?aba=${t.id}`}
+              aria-current={t.id === tab ? 'page' : undefined}
+              className={`px-5 py-2 rounded-full text-sm font-bold uppercase tracking-wider border transition-colors ${
+                t.id === tab
+                  ? 'bg-primary text-black border-primary'
+                  : 'border-white/10 text-muted hover:border-primary/50 hover:text-white'
+              }`}
+            >
+              {t.label}
+            </Link>
+          ))}
+        </nav>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {news.map((item: NewsItem) => (

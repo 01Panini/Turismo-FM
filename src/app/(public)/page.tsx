@@ -11,7 +11,7 @@ export const revalidate = 60; // Revalida a cada 60 segundos (ISR)
 export default async function Home() {
   const [regionalNews, worldNews, programs, hosts, sponsors] = await Promise.all([
     getNewsByCategory('REGIONAL', 4),
-    getNewsByCategory('MUNDO', 4),
+    getNewsByCategory(['BRASIL', 'MUNDO'], 4),
     getPrograms(),
     getHosts(),
     getSponsors(),
@@ -21,7 +21,7 @@ export default async function Home() {
     <div className="bg-background min-h-screen text-foreground overflow-x-hidden">
       <div className="pb-24">
         <HeroSection heroImageUrl={hosts[0]?.avatar ?? null} hosts={hosts} />
-        <FeaturedStoriesSection news={regionalNews} title="Destaques na Região." subtitle="Notícias Locais" />
+        <FeaturedStoriesSection news={regionalNews} title="Destaques na Região." subtitle="Notícias Locais" moreHref="/noticias?aba=goias" />
         {worldNews.length > 0 && (
           <FeaturedStoriesSection
             news={worldNews}

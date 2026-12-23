@@ -10,9 +10,10 @@ type FeaturedStoriesSectionProps = {
     news: NewsItem[];
     title?: string;
     subtitle?: string;
+    moreHref?: string;
 };
 
-export default function FeaturedStoriesSection({ news, title = "Notícias que importam.", subtitle = "Destaques" }: FeaturedStoriesSectionProps) {
+export default function FeaturedStoriesSection({ news, title = "Notícias que importam.", subtitle = "Destaques", moreHref = "/noticias" }: FeaturedStoriesSectionProps) {
     if (news.length === 0) return null;
 
     return (
@@ -32,7 +33,7 @@ export default function FeaturedStoriesSection({ news, title = "Notícias que im
                 </motion.div>
 
                 <Link
-                    href="/noticias"
+                    href={moreHref}
                     className="hidden md:flex items-center gap-2 text-muted hover:text-white transition-colors group"
                 >
                     Ver todas as notícias

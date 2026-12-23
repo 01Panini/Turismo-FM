@@ -22,7 +22,8 @@ export default async function RssFeedsPage() {
             <label className="block text-sm font-semibold uppercase tracking-wide text-slate-700">Seção da Home</label>
             <select required name="category" className={inputClassName + ' appearance-none'}>
               <option value="REGIONAL">Notícias Locais (Região)</option>
-              <option value="MUNDO">Brasil, Mundo e Famosos</option>
+              <option value="BRASIL">Brasil</option>
+                      <option value="MUNDO">Mundo</option>
             </select>
           </div>
           <div>
@@ -75,7 +76,8 @@ export default async function RssFeedsPage() {
                     <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700">Seção da Home</label>
                     <select required name="category" defaultValue={feed.category} className={inputClassName}>
                       <option value="REGIONAL">Notícias Locais (Região)</option>
-                      <option value="MUNDO">Brasil, Mundo e Famosos</option>
+                      <option value="BRASIL">Brasil</option>
+                      <option value="MUNDO">Mundo</option>
                     </select>
                   </div>
                   <div>

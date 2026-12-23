@@ -288,7 +288,7 @@ export async function updateRssFeed(id: string, formData: FormData): Promise<voi
   const category = getRequiredTextValue(formData, 'category');
   const isActive = getRequiredTextValue(formData, 'isActive') === 'true';
 
-  if (!name || !url || !['REGIONAL', 'MUNDO'].includes(category)) {
+  if (!name || !url || !['REGIONAL', 'BRASIL', 'MUNDO'].includes(category)) {
     return;
   }
 

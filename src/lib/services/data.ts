@@ -132,21 +132,77 @@ export async function getPrograms(): Promise<Program[]> {
   return MOCK_PROGRAMS as Program[];
 }
 
-export async function getNewsByCategory(category: string, limit: number = 10): Promise<NewsItem[]> {
+const PLACEHOLDER_IMAGE = '/images/news-placeholder.svg';
+
+/**
+ * Notícias de uma ou mais abas para a home. Dá preferência às que têm foto;
+ * só completa com as sem foto se faltar.
+ */
+export async function getNewsByCategory(category: string | string[], limit: number = 10): Promise<NewsItem[]> {
+  const categories = Array.isArray(category) ? category : [category];
   if (hasDatabase()) {
     try {
-      const dbNews = await prisma.news.findMany({
-        where: { category, NOT: blockedNewsWhere },
+      const withImage = await prisma.news.findMany({
+        where: {
+          category: { in: categories },
+          NOT: [blockedNewsWhere, { image: PLACEHOLDER_IMAGE }],
+          image: { not: null },
+        },
         orderBy: { publishedAt: 'desc' },
         take: limit
       });
-      return dbNews.map(transformNews);
+      if (withImage.length >= limit) return withImage.map(transformNews);
+      const rest = await prisma.news.findMany({
+        where: { category: { in: categories }, NOT: blockedNewsWhere, id: { notIn: withImage.map((n) => n.id) } },
+        orderBy: { publishedAt: 'desc' },
+        take: limit - withImage.length
+      });
+      return [...withImage, ...rest].map(transformNews);
     } catch {
-      console.warn(`DB Error on getNewsByCategory(${category}), falling back to mock`);
+      console.warn(`DB Error on getNewsByCategory(${categories.join(',')}), falling back to mock`);
     }
   }
-  const filtered = MOCK_NEWS.filter((n: NewsItem) => n.category === category).slice(0, limit);
+  const filtered = MOCK_NEWS.filter((n: NewsItem) => categories.includes(n.category)).slice(0, limit);
   return filtered as NewsItem[];
+}
+
+export type NewsTab = 'todas' | 'goias' | 'brasil' | 'mundo';
+
+const TAB_CATEGORIES: Record<NewsTab, string[] | null> = {
+  todas: null,
+  goias: ['REGIONAL'],
+  brasil: ['BRASIL'],
+  mundo: ['MUNDO'],
+};
+
+/**
+ * Lista da página de notícias: mistura as fontes (no máximo `perSource` de cada uma)
+ * para nenhum portal tomar a página toda, e mostra as mais recentes primeiro.
+ */
+export async function getNewsForTab(tab: NewsTab, total: number = 48, perSource: number = 8): Promise<NewsItem[]> {
+  if (!hasDatabase()) return (MOCK_NEWS as NewsItem[]).slice(0, total);
+  try {
+    const categories = TAB_CATEGORIES[tab];
+    const recent = await prisma.news.findMany({
+      where: {
+        NOT: blockedNewsWhere,
+        ...(categories ? { category: { in: categories } } : {}),
+      },
+      orderBy: { publishedAt: 'desc' },
+      take: 400,
+    });
+    const perSourceCount = new Map<string, number>();
+    const picked = recent.filter((n) => {
+      const c = perSourceCount.get(n.source) ?? 0;
+      if (c >= perSource) return false;
+      perSourceCount.set(n.source, c + 1);
+      return true;
+    });
+    return picked.slice(0, total).map(transformNews);
+  } catch {
+    console.warn(`DB Error on getNewsForTab(${tab}), falling back to mock`);
+    return (MOCK_NEWS as NewsItem[]).slice(0, total);
+  }
 }
 
 export async function getLatestNews(limit: number = 10): Promise<NewsItem[]> {
