@@ -54,15 +54,8 @@ export default function SponsorsPreviewPage() {
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {/* Patrocinador Master */}
-            <article className="group relative flex flex-col overflow-hidden rounded-[2rem] border border-primary/40 bg-gradient-to-b from-primary/10 via-[#15161b] to-[#111216] shadow-[0_0_60px_rgba(255,184,0,0.12)] sm:col-span-2 lg:row-span-2">
-              <div className="flex items-center justify-between px-8 pt-8">
-                <span className="rounded-full bg-primary px-4 py-1.5 text-[11px] font-black uppercase tracking-[0.2em] text-black">
-                  Patrocinador Master
-                </span>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/40">Cota ouro</span>
-              </div>
-
-              <div className="px-8 pt-8">
+            <article className="group relative overflow-hidden rounded-[2rem] border border-primary/40 bg-gradient-to-br from-primary/15 via-[#15161b] to-[#111216] p-6 shadow-[0_0_60px_rgba(255,184,0,0.12)] sm:col-span-2 md:p-8 lg:col-span-4">
+              <div className="grid items-center gap-8 lg:grid-cols-[1.7fr_1fr]">
                 <div className="overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
                   <img
                     src="/images/patrocinadores/gostinho-da-roca.jpg"
@@ -70,20 +63,24 @@ export default function SponsorsPreviewPage() {
                     className="aspect-[31/6] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   />
                 </div>
-              </div>
 
-              <div className="flex flex-1 flex-col gap-6 p-8 md:flex-row md:items-end md:justify-between">
-                <div>
+                <div className="flex flex-col items-start">
+                  <div className="mb-5 flex flex-wrap items-center gap-3">
+                    <span className="rounded-full bg-primary px-4 py-1.5 text-[11px] font-black uppercase tracking-[0.2em] text-black">
+                      Patrocinador Master
+                    </span>
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/40">Cota ouro</span>
+                  </div>
                   <h3 className="text-3xl font-display font-semibold text-white md:text-4xl">Gostinho da Roça</h3>
                   <p className="mt-2 text-sm uppercase tracking-widest text-white/50">Restaurante · comida caseira</p>
+                  <a
+                    href="#"
+                    className="mt-6 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-6 py-3 text-sm font-bold uppercase tracking-wider text-black shadow-[0_0_30px_rgba(255,184,0,0.35)] transition-transform hover:scale-[1.03]"
+                  >
+                    <WhatsIcon />
+                    Chamar no WhatsApp
+                  </a>
                 </div>
-                <a
-                  href="#"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold uppercase tracking-wider text-black shadow-[0_0_30px_rgba(255,184,0,0.35)] transition-transform hover:scale-[1.03]"
-                >
-                  <WhatsIcon />
-                  Chamar no WhatsApp
-                </a>
               </div>
             </article>
 
