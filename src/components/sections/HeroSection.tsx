@@ -71,16 +71,15 @@ export default function HeroSection({ hosts = [] }: HeroSectionProps) {
                     </div>
 
                     {/* Headline */}
-                    <h1 className="flex flex-col font-display font-black leading-[0.9] tracking-tighter w-full uppercase">
-                        <span className="text-white text-[2.75rem] xs:text-[3.5rem] sm:text-[7rem] md:text-[9rem]">A Voz</span>
-                        <div className="relative w-fit">
-                            <span className="text-primary text-[2.75rem] xs:text-[3.5rem] sm:text-[7rem] md:text-[9rem]">Que Move</span>
-                        </div>
-                        <span className="text-transparent text-outline-strong text-[2.75rem] xs:text-[3.5rem] sm:text-[7rem] md:text-[9rem]">Goiatuba</span>
+                    <h1 className="flex flex-col font-display font-black leading-[0.9] tracking-tighter w-full uppercase text-[2.75rem] xs:text-[3.5rem] sm:text-[5.5rem] md:text-[6.5rem] xl:text-[7.5rem]">
+                        <span className="text-white">Todo mundo</span>
+                        <span className="text-primary">ouve,</span>
+                        <span className="text-white">todo mundo</span>
+                        <span className="text-transparent text-outline-strong">gosta.</span>
                     </h1>
 
                     <p className="text-white/70 text-base md:text-xl font-light max-w-xl mt-4 md:mt-8 leading-relaxed opacity-0 animate-fadeUp [animation-delay:400ms]">
-                        Todo mundo ouve, todo mundo gosta. A 90.3 é onde Goiatuba acontece, ao vivo, 24 horas por dia.
+                        A voz que move Goiatuba. A 90.3 é onde a cidade acontece, ao vivo, 24 horas por dia.
                     </p>
                 </div>
 
