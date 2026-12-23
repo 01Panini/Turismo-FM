@@ -2,6 +2,11 @@ import prisma from '@/lib/db';
 import { fetchFeed } from '@/lib/rss/parser';
 import { isBlockedNewsTitle } from '@/lib/rss/filters';
 
+/** Quantas notícias mais recentes de cada fonte entram por rodada. */
+const MAX_ITEMS_PER_FEED = 30;
+/** Limite total de notícias guardadas no banco. */
+const MAX_STORED_NEWS = 1500;
+
 export interface SyncResult {
   success: boolean;
   message: string;
@@ -40,32 +45,35 @@ export const rssService = {
         return results;
       }
 
-      for (const source of activeFeeds) {
-        try {
-          console.log(`[RSS-SERVICE] Syncing feed: ${source.name} (${source.url})`);
+      // Busca todas as fontes ao mesmo tempo e grava cada uma num só comando,
+      // para a rotina caber no tempo da Vercel mesmo com muitas fontes.
+      const feedResults = await Promise.allSettled(
+        activeFeeds.map(async (source) => {
           const items = await fetchFeed(source.url, source.name);
-          console.log(`[RSS-SERVICE] Fetched ${items.length} items from ${source.name}`);
-          
-          for (const item of items) {
-            if (isBlockedNewsTitle(item.title)) continue;
-            // Upsert to avoid duplicates based on deterministic slug
-            await prisma.news.upsert({
-              where: { slug: item.slug },
-              update: {}, // Keep original content
-              create: {
-                ...item,
-                category: source.category
-              },
-            });
-            results.synced++;
-          }
-          console.log(`[RSS-SERVICE] Upserted items from ${source.name}`);
-        } catch (feedError) {
-          const errMsg = `Failed to fetch feed ${source.name}: ${feedError instanceof Error ? feedError.message : String(feedError)}`;
+          const fresh = items
+            .filter((item) => !isBlockedNewsTitle(item.title))
+            .slice(0, MAX_ITEMS_PER_FEED);
+          if (fresh.length === 0) return 0;
+          const { count } = await prisma.news.createMany({
+            data: fresh.map((item) => ({ ...item, category: source.category })),
+            skipDuplicates: true,
+          });
+          console.log(`[RSS-SERVICE] ${source.name}: ${items.length} lidas, ${count} novas`);
+          return count;
+        })
+      );
+
+      feedResults.forEach((r, i) => {
+        if (r.status === 'fulfilled') {
+          results.synced += r.value;
+        } else {
+          const source = activeFeeds[i];
+          const reason = r.reason instanceof Error ? r.reason.message : String(r.reason);
+          const errMsg = `Failed to fetch feed ${source.name}: ${reason}`;
           console.error(`[RSS-SERVICE] ${errMsg}`);
           results.errors.push(errMsg);
         }
-      }
+      });
 
       // Cleanup phase
       const pruneResults = await this.pruneOldRecords();
@@ -86,7 +94,7 @@ export const rssService = {
   /**
    * Prunes old records based on retention policies.
    * 1. Deletes records older than 30 days.
-   * 2. Enforces a hard limit of 500 records.
+   * 2. Enforces a hard limit of MAX_STORED_NEWS records.
    */
   async pruneOldRecords(): Promise<number> {
     let totalDeleted = 0;
@@ -101,10 +109,10 @@ export const rssService = {
       });
       totalDeleted += timeDeleted;
 
-      // 2. Count-based retention (Hard limit 500)
+      // 2. Count-based retention
       const currentCount = await prisma.news.count();
-      if (currentCount > 500) {
-        const recordsToDelete = currentCount - 500;
+      if (currentCount > MAX_STORED_NEWS) {
+        const recordsToDelete = currentCount - MAX_STORED_NEWS;
         const staleNews = await prisma.news.findMany({
           orderBy: { publishedAt: 'asc' },
           take: recordsToDelete,

@@ -7,6 +7,8 @@ import Parser from 'rss-parser';
 
 type CustomItem = {
   mediaContent?: { $: { url: string } };
+  mediaThumbnail?: { $: { url: string } };
+  contentEncoded?: string;
   enclosure?: { url: string; type: string };
 };
 
@@ -22,7 +24,12 @@ type ParsedFeedItem = Parser.Item & CustomItem & {
 
 const parser = new Parser<unknown, CustomItem>({
   customFields: {
-    item: [['media:content', 'mediaContent'], 'enclosure'],
+    item: [
+      ['media:content', 'mediaContent'],
+      ['media:thumbnail', 'mediaThumbnail'],
+      ['content:encoded', 'contentEncoded'],
+      'enclosure',
+    ],
   },
   timeout: 10000, // 10s built-in fetch timeout
 });
@@ -57,11 +64,14 @@ export async function fetchFeed(url: string, sourceName: string) {
     
     if (item.mediaContent?.$?.url) {
       imageUrl = item.mediaContent.$.url;
+    } else if (item.mediaThumbnail?.$?.url) {
+      imageUrl = item.mediaThumbnail.$.url;
     } else if (item.enclosure?.url && item.enclosure.type?.startsWith('image/')) {
       imageUrl = item.enclosure.url;
     } else {
-      // Regex fallback to find first img tag inside description HTML
-      const imgMatch = item.content?.match(/<img[^>]+src="([^">]+)"/);
+      // Regex fallback to find first img tag inside description or full content HTML
+      const imgMatch = (item.content || '').match(/<img[^>]+src="([^">]+)"/)
+        || (item.contentEncoded || '').match(/<img[^>]+src="([^">]+)"/);
       if (imgMatch) imageUrl = imgMatch[1];
     }
 

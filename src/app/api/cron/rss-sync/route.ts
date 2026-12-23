@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
 import { rssService } from '@/lib/services/rss';
 
+// Tempo máximo da rotina de notícias na Vercel (segundos).
+export const maxDuration = 60;
+
 /**
  * RSS Sync API Endpoint
  * Triggered by Vercel Cron or External Scheduler (Cron-job.org / GitHub Actions)
