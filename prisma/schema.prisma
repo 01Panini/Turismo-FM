@@ -41,7 +41,11 @@ model Host {
   name      String
   bio       String? @db.Text
   avatar    String?
-  
+  /// Cargo mostrado no card (ex.: "Diretor Geral"). Vazio = Locutor.
+  role      String?
+  /// Ordem no site (menor primeiro).
+  sortOrder Int     @default(0) @map("sort_order")
+
   @@map("hosts")
 }
 

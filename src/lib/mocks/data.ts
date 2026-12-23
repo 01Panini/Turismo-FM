@@ -42,10 +42,20 @@ export const MOCK_HOSTS: Host[] = [
     avatar: '/images/locutores/wellington-vilela.jpg'
   },
   {
-    id: '4',
-    name: 'Ivosmar Santana',
-    bio: 'Trazendo as raízes do Brasil pra você logo bem cedinho, através do programa Canta Viola.',
-    avatar: '/images/placeholders/host-placeholder.svg'
+    id: '5',
+    name: 'Lair Mendonça',
+    bio: null,
+    avatar: '/images/equipe/lair-mendonca.jpg',
+    role: 'Diretor Geral',
+    sortOrder: 1
+  },
+  {
+    id: '6',
+    name: 'Dony Ribeiro',
+    bio: null,
+    avatar: '/images/equipe/dony-ribeiro.jpg',
+    role: 'Diretor Artístico',
+    sortOrder: 2
   }
 ];
 
@@ -56,7 +66,7 @@ export const MOCK_PROGRAMS: Program[] = [
     dayOfWeek: 7, // Segunda a sexta (grade do site antigo)
     startTime: '05:00',
     endTime: '07:00',
-    hostName: 'Ivosmar Santana'
+    hostName: 'Turismo FM'
   },
   {
     id: '2',

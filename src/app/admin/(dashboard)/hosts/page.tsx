@@ -10,10 +10,10 @@ export default async function HostsPage() {
 
   return (
     <div>
-      <h2 className="mb-8 text-3xl font-display font-medium text-slate-900">Equipe de Locutores</h2>
+      <h2 className="mb-8 text-3xl font-display font-medium text-slate-900">Equipe</h2>
 
       <form action={createHost} className="mb-8 rounded-2xl border border-gray-100 bg-white p-5 shadow-[0_8px_30px_rgba(0,0,0,0.04)] sm:p-8">
-        <h3 className="mb-6 border-b border-gray-100 pb-4 text-xl font-display font-medium text-gray-900">Adicionar Locutor</h3>
+        <h3 className="mb-6 border-b border-gray-100 pb-4 text-xl font-display font-medium text-gray-900">Adicionar pessoa na equipe</h3>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <div>
             <label className="block text-sm font-semibold uppercase tracking-wide text-slate-700">Nome</label>
@@ -23,13 +23,21 @@ export default async function HostsPage() {
             <label className="block text-sm font-semibold uppercase tracking-wide text-slate-700">URL Avatar (Foto)</label>
             <input type="url" name="avatar" className={inputClassName} placeholder="https://..." />
           </div>
+          <div>
+            <label className="block text-sm font-semibold uppercase tracking-wide text-slate-700">Cargo (vazio = Locutor)</label>
+            <input type="text" name="role" className={inputClassName} placeholder="Diretor Geral" />
+          </div>
+          <div>
+            <label className="block text-sm font-semibold uppercase tracking-wide text-slate-700">Ordem no site</label>
+            <input type="number" name="sortOrder" defaultValue={10} className={inputClassName} />
+          </div>
           <div className="md:col-span-2">
             <label className="block text-sm font-semibold uppercase tracking-wide text-slate-700">Mini Biografia</label>
             <textarea name="bio" rows={3} className={inputClassName} placeholder="A voz das manhãs..." />
           </div>
         </div>
         <button type="submit" className="mt-8 inline-flex w-full justify-center rounded-xl border border-transparent bg-primary px-8 py-4 text-sm font-bold uppercase tracking-wider text-black shadow-[0_0_20px_rgba(255,184,0,0.2)] transition-all hover:scale-[1.02] hover:bg-primary/90 hover:shadow-[0_0_30px_rgba(255,184,0,0.4)] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-white active:scale-[0.98] sm:w-auto">
-          Salvar Locutor
+          Salvar
         </button>
       </form>
 
@@ -71,6 +79,14 @@ export default async function HostsPage() {
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700">URL Avatar</label>
                     <input type="url" name="avatar" defaultValue={host.avatar || ''} className={inputClassName} placeholder="https://..." />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700">Cargo (vazio = Locutor)</label>
+                    <input type="text" name="role" defaultValue={host.role || ''} className={inputClassName} />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700">Ordem no site</label>
+                    <input type="number" name="sortOrder" defaultValue={host.sortOrder ?? 0} className={inputClassName} />
                   </div>
                   <div className="md:col-span-2">
                     <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700">Mini Biografia</label>

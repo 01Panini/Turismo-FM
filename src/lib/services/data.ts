@@ -43,7 +43,9 @@ function transformHost(h: PrismaHost): Host {
     id: h.id,
     name: h.name,
     bio: h.bio,
-    avatar: h.avatar
+    avatar: h.avatar,
+    role: h.role,
+    sortOrder: h.sortOrder
   };
 }
 
@@ -106,7 +108,7 @@ export async function getSponsors(): Promise<Sponsor[]> {
 export async function getHosts(): Promise<Host[]> {
   if (hasDatabase()) {
     try {
-      const dbHosts = await prisma.host.findMany();
+      const dbHosts = await prisma.host.findMany({ orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }] });
       return dbHosts.map(transformHost);
     } catch {
       console.warn("DB Error on getHosts, falling back to mock");

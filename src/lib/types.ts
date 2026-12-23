@@ -25,6 +25,8 @@ export type Host = {
     name: PrismaHost['name'];
     bio: PrismaHost['bio'];
     avatar: PrismaHost['avatar'];
+    role?: PrismaHost['role'];
+    sortOrder?: PrismaHost['sortOrder'];
 };
 
 export type Sponsor = {

@@ -7,7 +7,7 @@ import { Program } from "@/lib/types";
 import { useRadioPlayer } from "@/components/player/RadioPlayerProvider";
 
 const fallbackPrograms: Program[] = [
-    { id: '1', title: "Canta Viola", startTime: "05:00", endTime: "08:00", hostName: "Ivosmar Santana", dayOfWeek: 1, live: false },
+    { id: '1', title: "Canta Viola", startTime: "05:00", endTime: "08:00", hostName: "Turismo FM", dayOfWeek: 1, live: false },
     { id: '2', title: "Turismo Hits", startTime: "08:00", endTime: "11:00", hostName: "Wellington Vilela", dayOfWeek: 1, live: true },
     { id: '3', title: "Programação Musical", startTime: "11:00", endTime: "13:00", hostName: "Turismo FM", dayOfWeek: 1, live: false },
     { id: '4', title: "A Tarde é Nossa!", startTime: "13:00", endTime: "16:00", hostName: "Gisele Duarte", dayOfWeek: 1, live: false },

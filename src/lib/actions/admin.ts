@@ -114,9 +114,14 @@ export async function updateSponsor(id: string, formData: FormData): Promise<voi
   revalidatePath('/admin/sponsors');
 }
 // ----- Host Actions -----
+function getSortOrder(formData: FormData): number {
+  const value = Number.parseInt(String(formData.get('sortOrder') ?? ''), 10);
+  return Number.isFinite(value) ? Math.max(-999, Math.min(999, value)) : 0;
+}
+
 export async function getHosts(): Promise<Host[]> {
   try {
-    const hosts = await prisma.host.findMany();
+    const hosts = await prisma.host.findMany({ orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }] });
     return hosts as Host[];
   } catch {
     return [];
@@ -127,6 +132,8 @@ export async function createHost(formData: FormData): Promise<void> {
   const name = getRequiredTextValue(formData, 'name');
   const bio = getOptionalTextValue(formData, 'bio');
   const avatar = getOptionalTextValue(formData, 'avatar');
+  const role = getOptionalTextValue(formData, 'role');
+  const sortOrder = getSortOrder(formData);
 
   if (!name) {
     return;
@@ -134,7 +141,7 @@ export async function createHost(formData: FormData): Promise<void> {
 
   try {
     await prisma.host.create({
-      data: { name, bio, avatar },
+      data: { name, bio, avatar, role, sortOrder },
     });
   } catch (error) {
     console.warn("DB error on createHost - ignoring update", error);
@@ -159,6 +166,8 @@ export async function updateHost(id: string, formData: FormData): Promise<void> 
   const name = getRequiredTextValue(formData, 'name');
   const bio = getOptionalTextValue(formData, 'bio');
   const avatar = getOptionalTextValue(formData, 'avatar');
+  const role = getOptionalTextValue(formData, 'role');
+  const sortOrder = getSortOrder(formData);
 
   if (!name) {
     return;
@@ -167,7 +176,7 @@ export async function updateHost(id: string, formData: FormData): Promise<void> 
   try {
     await prisma.host.update({
       where: { id },
-      data: { name, bio, avatar },
+      data: { name, bio, avatar, role, sortOrder },
     });
   } catch (error) {
     console.warn('DB error on updateHost - ignoring update', error);
